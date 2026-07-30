@@ -1,0 +1,256 @@
+===========================================
+RAG PROJECT NOTES
+===========================================
+
+Project Name:
+RAG Chatbot
+
+Objective:
+Build a Retrieval-Augmented Generation (RAG) application that answers
+questions from custom documents using an LLM.
+
+---------------------------------------------------
+Project Flow
+---------------------------------------------------
+
+User Question
+      │
+      ▼
+Embedding Model
+      │
+      ▼
+Vector Database (FAISS / ChromaDB)
+      │
+      ▼
+Retrieve Top-K Similar Chunks
+      │
+      ▼
+Prompt Template
+      │
+      ▼
+LLM (Groq)
+      │
+      ▼
+Final Answer
+
+---------------------------------------------------
+Project Structure
+---------------------------------------------------
+
+rag-project/
+│
+├── app.py
+├── requirements.txt
+├── .env
+├── notes.txt
+├── data/
+│     ├── pdfs/
+│     └── docs/
+│
+├── vectorstore/
+│
+├── utils/
+│     ├── loader.py
+│     ├── splitter.py
+│     ├── embeddings.py
+│     ├── vectorstore.py
+│     └── retrieval.py
+│
+└── templates/
+      └── prompt.py
+
+---------------------------------------------------
+Required Libraries
+---------------------------------------------------
+
+langchain
+langchain-community
+langchain-core
+langchain-groq
+langchain-huggingface
+python-dotenv
+faiss-cpu
+chromadb
+sentence-transformers
+pypdf
+unstructured
+tiktoken
+
+---------------------------------------------------
+Environment Variables (.env)
+---------------------------------------------------
+
+GROQ_API_KEY=your_groq_api_key
+
+---------------------------------------------------
+Main Components
+---------------------------------------------------
+
+1. Load Documents
+   - PDF
+   - TXT
+   - DOCX
+   - Web Pages
+
+2. Split Documents
+   - RecursiveCharacterTextSplitter
+   - chunk_size = 1000
+   - chunk_overlap = 200
+
+3. Create Embeddings
+   Example Model:
+   sentence-transformers/all-MiniLM-L6-v2
+
+4. Store Embeddings
+   - FAISS
+   - ChromaDB
+
+5. Retriever
+   similarity search
+   k = 3 to 5
+
+6. Prompt Template
+
+Context:
+{context}
+
+Question:
+{question}
+
+Answer only from the provided context.
+
+7. LLM
+   Groq
+
+Example Models:
+- llama-3.3-70b-versatile
+- llama-3.1-8b-instant
+- qwen/qwen3-32b
+- deepseek-r1-distill-llama-70b
+
+---------------------------------------------------
+Typical LangChain Pipeline
+---------------------------------------------------
+
+Load Documents
+        ↓
+Split Documents
+        ↓
+Create Embeddings
+        ↓
+Vector Store
+        ↓
+Retriever
+        ↓
+Prompt
+        ↓
+LLM
+        ↓
+Answer
+
+---------------------------------------------------
+Common Commands
+---------------------------------------------------
+
+Create Virtual Environment
+
+uv venv
+
+Activate
+
+Windows
+.venv\Scripts\activate
+
+Install Packages
+
+uv pip install --link-mode=copy -r requirements.txt
+
+Run
+
+python app.py
+
+---------------------------------------------------
+Common Errors
+---------------------------------------------------
+
+ModuleNotFoundError
+→ Install missing package.
+
+Missing API Key
+→ Check .env file.
+
+Empty Retrieval
+→ Verify documents were indexed.
+
+Wrong Embedding Model
+→ Rebuild vector database.
+
+FAISS Error
+→ Delete old vector database and recreate it.
+
+---------------------------------------------------
+Useful Chunk Settings
+---------------------------------------------------
+
+chunk_size = 1000
+chunk_overlap = 200
+
+Alternative
+
+chunk_size = 500
+chunk_overlap = 50
+
+---------------------------------------------------
+Recommended Embedding Models
+---------------------------------------------------
+
+sentence-transformers/all-MiniLM-L6-v2
+BAAI/bge-small-en-v1.5
+BAAI/bge-base-en-v1.5
+intfloat/e5-base-v2
+
+---------------------------------------------------
+Vector Databases
+---------------------------------------------------
+
+FAISS
+ChromaDB
+Pinecone
+Weaviate
+Qdrant
+Milvus
+
+---------------------------------------------------
+Future Improvements
+---------------------------------------------------
+
+□ Conversational Memory
+□ Hybrid Search
+□ Metadata Filtering
+□ Streaming Responses
+□ Source Citation
+□ Multi-PDF Support
+□ Reranking
+□ Chat History
+□ Web UI (Streamlit/Gradio)
+□ Authentication
+
+---------------------------------------------------
+Learning Checklist
+---------------------------------------------------
+
+□ LangChain Basics
+□ Document Loaders
+□ Text Splitters
+□ Embeddings
+□ Vector Stores
+□ Retrieval
+□ Prompt Engineering
+□ RAG Pipeline
+□ Conversation Memory
+□ Evaluation
+□ Deployment
+
+===========================================
+END OF NOTES
+===========================================

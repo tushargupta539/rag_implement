@@ -1,0 +1,110 @@
+# ===========================
+# Core LangChain
+# ===========================
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+
+# ===========================
+# LLM Providers
+# ===========================
+langchain-openai
+langchain-groq
+langchain-google-genai
+langchain-huggingface
+
+openai
+groq
+google-generativeai
+huggingface_hub
+
+# ===========================
+# Embeddings
+# ===========================
+sentence-transformers
+transformers
+torch
+accelerate
+
+# ===========================
+# Vector Databases
+# ===========================
+faiss-cpu
+chromadb
+pinecone
+qdrant-client
+weaviate-client
+milvus
+
+# ===========================
+# Document Loaders
+# ===========================
+pypdf
+pymupdf
+pdfplumber
+python-docx
+docx2txt
+unstructured
+markdown
+beautifulsoup4
+lxml
+
+# ===========================
+# OCR
+# ===========================
+pytesseract
+pillow
+
+# ===========================
+# Data Processing
+# ===========================
+pandas
+numpy
+
+# ===========================
+# Tokenizers
+# ===========================
+tiktoken
+
+# ===========================
+# Reranking
+# ===========================
+rank-bm25
+FlagEmbedding
+
+# ===========================
+# API Framework
+# ===========================
+fastapi
+uvicorn
+
+# ===========================
+# Environment Variables
+# ===========================
+python-dotenv
+
+# ===========================
+# HTTP Requests
+# ===========================
+requests
+httpx
+
+# ===========================
+# Utilities
+# ===========================
+tqdm
+rich
+
+# ===========================
+# Jupyter
+# ===========================
+ipykernel
+jupyter
+
+# ===========================
+# Evaluation
+# ===========================
+ragas
+datasets
+evaluate
